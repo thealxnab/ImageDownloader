@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="ImageDownloader.Views.ImageDownloaderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Height="386" Width="349">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBox Grid.Row="1" Grid.Column="0" Margin="26,204,25,154"
+                 Text="{Binding ImageUrl, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <Button Grid.Row="1" Content="Старт" Width="60" Margin="140,243,139,100"
+                Command="{Binding StartDownloadCommand}"/>
+
+        <Button Grid.Row="1" Content="Стоп" Width="60"
+                Command="{Binding StopDownloadCommand}" Margin="140,309,139,36"/>
+
+        <Image Grid.Row="1" Grid.Column="0" Margin="2,7,3,178"
+               Source="{Binding Image}" Stretch="Uniform"/>
+    </Grid>
+</UserControl>
